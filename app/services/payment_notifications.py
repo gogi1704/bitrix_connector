@@ -42,6 +42,10 @@ class PaymentNotificationService:
             f"[B]Способ оплаты:[/B] {payload.get('payment_method') or 'Не указан'}",
             f"[B]Описание ЮKassa:[/B] {payload.get('provider_description') or 'Не указано'}",
             f"[B]Тестовый платёж:[/B] {'да' if payload.get('test') else 'нет'}",
+            *(
+                ["[B]Источник:[/B] Оплата по ссылке РОПа"]
+                if payload.get("rop_link") else []
+            ),
             "",
             "[B]Состав заказа:[/B]",
             *(item_lines or ["• Состав не указан"]),

@@ -236,6 +236,7 @@ def validate_payment_notification(payload) -> dict:
         "provider_created_at": str(payload.get("provider_created_at", "")).strip()[:80],
         "provider_description": str(payload.get("provider_description", "")).strip()[:300],
         "payment_method": str(payload.get("payment_method", "")).strip()[:100],
+        "rop_link": payload.get("rop_link") is True,
         "test": bool(payload.get("test")),
         "items": items,
     }

@@ -262,6 +262,7 @@ class SecurityTests(unittest.IsolatedAsyncioTestCase):
             "brigade": "Бригада 7",
             "examination_date": "2026-09-15",
             "paid_at": "2026-09-01T12:00:00Z",
+            "rop_link": True,
             "test": False,
             "items": [{"name": "Чекап", "amount_kopecks": 1500000}],
         }
@@ -273,6 +274,7 @@ class SecurityTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(call["dedupe_key"], "consilium:payment:ord_123")
         self.assertEqual(call["job_type"], "consilium_payment_notification")
         self.assertEqual(call["payload"]["order_type"], "examinations")
+        self.assertTrue(call["payload"]["rop_link"])
 
         invalid = dict(payload, status="pending")
         with self.assertRaises(HTTPException) as raised:
@@ -287,6 +289,7 @@ class SecurityTests(unittest.IsolatedAsyncioTestCase):
             "client_name": "Иван Иванов", "company_inn": "7701234567",
             "organization_name": "ООО Пример", "paid_at": "2026-09-01T12:00:00Z",
             "brigade": "Бригада 7", "examination_date": "2026-09-15",
+            "rop_link": True,
             "test": False, "items": [{"name": "Чекап", "amount_kopecks": 1500000}],
         }
         with (
@@ -302,6 +305,7 @@ class SecurityTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Чекап", params["MESSAGE"])
         self.assertIn("Бригада 7", params["MESSAGE"])
         self.assertIn("2026-09-15", params["MESSAGE"])
+        self.assertIn("Оплата по ссылке РОПа", params["MESSAGE"])
 
     async def test_psychology_payment_uses_separate_dialog(self):
         payload = {
